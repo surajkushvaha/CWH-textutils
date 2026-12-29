@@ -3,8 +3,9 @@ import './navbar.css'
 export default function Navbar(props){
     return (
         <section>
-      <nav className="navbar navbar-expand-lg navbar-dark bg-primary" id="navbaar">
-        <a className="navbar-brand" href="/">
+      <nav className={`navbar navbar-expand-lg ${props.mode==='light' ? 'navbar-light' : 'navbar-dark'} bg-${props.mode}`} id="navbaar">
+      <div className="container-fluid">
+        <a className="navbar-brand" href={import.meta.env.BASE_URL}>
           {/* <!-- <img
             src="/docs/4.6/assets/brand/bootstrap-solid.svg"
             width="30"
@@ -17,8 +18,8 @@ export default function Navbar(props){
         <button
           className="navbar-toggler"
           type="button"
-          data-toggle="collapse"
-          data-target="#navbarSupportedContent"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
           aria-controls="navbarSupportedContent"
           aria-expanded="false"
           aria-label="Toggle navigation"
@@ -27,15 +28,15 @@ export default function Navbar(props){
         </button>
 
         <div className="collapse navbar-collapse" id="navbarSupportedContent">
-          <ul className="navbar-nav mr-auto">
-            <li className="nav-item active">
-              <a className="nav-link" href="/"
-                >Home <span className="sr-only">(current)</span></a
+          <ul className="navbar-nav me-auto">
+            <li className="nav-item">
+              <a className="nav-link active" href={import.meta.env.BASE_URL}
+                >Home <span className="visually-hidden">(current)</span></a
               >
             </li>
 
           </ul>
-            <div className="custom-control custom-switch d-flex">
+            <div className="d-flex">
 
                 <div className="theme mx-2 bg-primary rounded" onClick={()=>{props.changeMode('primary')}}></div>
                 <div className="theme mx-2 bg-info rounded" onClick={()=>{props.changeMode('info')}}></div>
@@ -47,6 +48,7 @@ export default function Navbar(props){
         </div>
 
 
+      </div>
       </nav>
     </section>
     );
